@@ -2,7 +2,7 @@ import {
   IDomainEvent,
   IDomainEventBus,
   DomainEventHandler,
-} from "../../domain/event";
+} from "../../domain";
 
 /**
  * 领域事件总线实现

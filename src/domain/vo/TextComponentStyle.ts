@@ -21,16 +21,16 @@ export default class TextComponentStyle extends ComponentStyle {
     this.fontWeight = config.fontWeight;
     this.fontFamily = config.fontFamily;
   }
-  getColor() {
+  getColor(): string {
     return this.color;
   }
-  getFontSize() {
+  getFontSize(): number {
     return this.fontSize;
   }
-  getFontWeight() {
+  getFontWeight(): number {
     return this.fontWeight;
   }
-  getFontFamily() {
+  getFontFamily(): string {
     return this.fontFamily;
   }
 }

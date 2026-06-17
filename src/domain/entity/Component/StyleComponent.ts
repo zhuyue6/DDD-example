@@ -12,10 +12,10 @@ export default class StyleComponent extends Component {
     super(componentConfig);
     this.style = config.style;
   }
-  setStyle(style: ComponentStyle) {
+  setStyle(style: ComponentStyle): void {
     this.style = style;
   }
-  getStyle() {
+  getStyle(): ComponentStyle {
     return this.style;
   }
 }

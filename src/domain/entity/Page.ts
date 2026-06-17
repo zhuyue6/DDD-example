@@ -1,4 +1,4 @@
-import Component from "./Component/Component";
+import Component from "./component/Component";
 
 interface PageConfig {
   readonly id: string;
@@ -7,24 +7,32 @@ interface PageConfig {
 export default class Page {
   private id: string;
   private components: Component[] = [];
+  private width: number;
+  private height: number;
   constructor(config: PageConfig) {
     this.id = config.id;
   }
-  getId() {
+  getId(): string {
     return this.id;
   }
-  addComponent(component: Component) {
+  getWidth(): number {
+    return this.width;
+  }
+  getHeight(): number {
+    return this.height;
+  }
+  addComponent(component: Component): void {
     this.components.push(component);
   }
-  removeComponent(component: Component) {
+  removeComponent(component: Component): void {
     const matcher = this.components.findIndex(c => c.getId() === component.getId());
     if (matcher === -1) return;
     this.components.splice(matcher, 1);
   }
-  getComponents() {
+  getComponents(): Component[] {
     return [...this.components];
   }
-  getComponentById(id: string) {
+  getComponentById(id: string): Component | undefined {
     return this.components.find(c => c.getId() === id);
   }
 }

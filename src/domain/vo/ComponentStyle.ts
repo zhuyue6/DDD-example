@@ -5,16 +5,16 @@ export default class ComponentStyle {
     this.width = width;
     this.height = height;
   }
-  getWidth() {
+  getWidth(): number {
     return this.width;
   }
-  getHeight() {
+  getHeight(): number {
     return this.height;
   }
-  setWidth(width: number) {
+  setWidth(width: number): void {
     this.width = width;
   }
-  setHeight(height: number) {
+  setHeight(height: number): void {
     this.height = height;
   }
 }

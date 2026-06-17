@@ -22,31 +22,31 @@ export default class Component {
     this.type = config.type;
     this.position = config.position;
   }
-  getId() {
+  getId(): string {
     return this.id;
   }
-  getName() {
+  getName(): string {
     return this.name;
   }
-  getType() {
+  getType(): string {
     return this.type;
   }
-  setLock(locked: boolean) {
+  setLock(locked: boolean): void {
     this.locked = locked;
   }
-  getLock() {
+  getLock(): boolean {
     return this.locked;
   }
-  setVisible(visible: boolean) {
+  setVisible(visible: boolean): void {
     this.visible = visible;
   }
-  getVisible() {
+  getVisible(): boolean {
     return this.visible;
   }
-  setPosition(position: Position) {
+  setPosition(position: Position): void {
     this.position = position
   }
-  getPosition() {
+  getPosition(): Position {
     return this.position;
   }
 }

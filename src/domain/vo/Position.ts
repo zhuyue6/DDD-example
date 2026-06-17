@@ -22,4 +22,10 @@ export default class Position {
   getCoordinate(): Coordinate {
     return [this.x, this.y];
   }
+  getX(): number {
+    return this.x;
+  }
+  getY(): number {
+    return this.y;
+  }
 }

@@ -1,12 +1,16 @@
 import { IDomainEventBus } from "../event";
 import Page from "./Page";
-import { Component } from "./Component";
+import { Component } from "./component";
 import { 
   ComponentAddedEvent, 
   ComponentRemovedEvent,
   PageAddedEvent,
-  PageRemovedEvent
+  PageRemovedEvent,
+  ComponentAlignEvent
 } from "../event";
+import { ComponentAlignService, AlignType } from "../service";
+
+
 
 interface TemplateConfig {
   readonly id: string;
@@ -26,29 +30,30 @@ export default class Template {
     this.name = config.name;
     this.eventBus = eventBus;
   }
-  getId() {
+  getId(): string {
     return this.id;
   }
-  getName() {
+  getName(): string {
     return this.name;
   }
-  addPage(page: Page) {
+  getPageById(id: string): Page | undefined {
+    return this.pages.find(p => p.getId() === id);
+  }
+  getPages(): Page[] {
+    return [...this.pages];
+  }
+  addPage(page: Page): void {
+    const existPage = this.getPageById(page.getId());
+    if (existPage) return;
     this.pages.push(page);
     this.eventBus.emit(new PageAddedEvent());
   }
-  removePage(page: Page) {
-    this.pages = this.pages.filter(p => p.getId() !== page.getId());
+  removePage(page: Page): void {
+    const existPage = this.getPageById(page.getId());
+    if (!existPage) return;
     this.eventBus.emit(new PageRemovedEvent());
   }
-  addComponent(component: Component, pageIndex: number) {
-    this.pages[pageIndex].addComponent(component);
-    this.eventBus.emit(new ComponentAddedEvent());
-  }
-  removeComponent(component: Component, pageIndex: number) {
-    this.pages[pageIndex].removeComponent(component);
-    this.eventBus.emit(new ComponentRemovedEvent());
-  }
-  getComponents() {
+  getComponents(): Component[] {
     const components: Component[] = [];
     this.pages.forEach(page => {
       page.getComponents().forEach(component => {
@@ -57,8 +62,37 @@ export default class Template {
     });
     return components;
   }
-  getComponentById(id: string) {
-    const components: Component[] = this.getComponents();
-    return components.find(c => c.getId() === id);
+  getComponentById(componentId: string): Component | undefined {
+    for (const page of this.pages) {
+      const component = page.getComponentById(componentId);
+      if (component) return component;
+    }
+  }
+  getComponentByIds(componentIds: string[]): Component[] {
+    const components: Component[] = [];
+    for (const page of this.pages) {
+      for (const componentId of componentIds) {
+        const component = page.getComponentById(componentId);
+        if (component) components.push(component);
+      }
+    }
+    return components;
+  }
+  addComponent(component: Component, pageId: Page['id']): void {
+    const page = this.getPageById(pageId);
+    if (!page) return;
+    page.addComponent(component);
+    this.eventBus.emit(new ComponentAddedEvent({ componentId: component.getId(), pageId: pageId }));
+  }
+  removeComponent(component: Component, pageId: Page['id']): void {
+    const page = this.getPageById(pageId);
+    if (!page) return;
+    page.removeComponent(component);
+    this.eventBus.emit(new ComponentRemovedEvent());
+  }
+  alignComponents(componentIds: string[], type: AlignType): void {
+    const components = this.getComponentByIds(componentIds);
+    ComponentAlignService.alignComponents(components, type);
+    this.eventBus.emit(new ComponentAlignEvent(componentIds, type));
   }
 }
