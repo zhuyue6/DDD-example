@@ -1,4 +1,4 @@
-import { AlignType } from "../../service";
+import { AlignType } from "../service";
 
 export default class ComponentAlignEvent {
   public readonly eventName: string = "ComponentAlignEvent";

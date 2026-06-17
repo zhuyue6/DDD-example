@@ -6,6 +6,8 @@ export interface ComponentConfig {
   type: string;
   locked: boolean;
   visible: boolean;
+  width: number;
+  height: number;
   position: Position;
 }
 
@@ -15,12 +17,22 @@ export default class Component {
   private type: string;
   private locked: boolean = false;
   private visible: boolean = true;
+  private width: number;
+  private height: number;
   private position: Position;
   constructor(config: ComponentConfig) {
     this.id = config.id;
     this.name = config.name;
     this.type = config.type;
     this.position = config.position;
+    this.width = config.width;
+    this.height = config.height;
+  }
+  getWidth(): number {
+    return this.width;
+  }
+  getHeight(): number {
+    return this.height;
   }
   getId(): string {
     return this.id;

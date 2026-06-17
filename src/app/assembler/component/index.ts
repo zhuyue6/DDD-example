@@ -1,0 +1,1 @@
+export { default as ComponentDTOAssembler } from "./ComponentDTOAssembler";

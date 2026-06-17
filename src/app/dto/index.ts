@@ -1,3 +1,3 @@
-export { default as TemplateDto } from "./TemplateDto";
-export { default as PageDto } from "./PageDto";
-export { default as ComponentDto } from "./ComponentDto";
+export { default as TemplateDTO } from "./TemplateDTO";
+export { default as PageDTO } from "./PageDTO";
+export * from "./component";

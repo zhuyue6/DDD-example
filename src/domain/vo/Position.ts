@@ -1,4 +1,4 @@
-import { Coordinate } from "../types";
+export type Coordinate = [number, number];
 
 /**
  * 位置信息类, 处理组件实体的中心位置

@@ -1,7 +1,7 @@
-import PageDto from "./PageDto";
+import PageDTO from "./PageDTO";
 
-export default interface TemplateDto {
+export default interface TemplateDTO {
   id: string;
   name: string;
-  pages: PageDto[]
+  pages: PageDTO[]
 }
