@@ -1,11 +1,15 @@
-import { type CreateComponentProps } from "../../../domain/service"
-
-export interface AddComponentCommandBaseProps {
+export interface AddComponentCommandProps {
   readonly pageId: string;
+  readonly componentId?: string;
+  readonly type: string;
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number
+  readonly height: number
+  readonly locked: boolean
+  readonly visible: boolean
 }
-
-export interface AddComponentCommandProps extends AddComponentCommandBaseProps, CreateComponentProps {}
-
 export default class AddComponentCommand implements AddComponentCommandProps {
   readonly pageId: string;
   readonly type: string;

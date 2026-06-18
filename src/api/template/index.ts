@@ -1,0 +1,1 @@
+export { default as TemplateAPI } from "./TemplateAPI";

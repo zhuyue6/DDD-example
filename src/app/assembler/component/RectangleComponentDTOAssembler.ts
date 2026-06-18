@@ -1,11 +1,11 @@
 import { RectangleComponent } from "../../../domain";
 import { RectangleComponentDTO } from "../../dto";
-import ComponentDTOAssembler from "./ComponentDTOAssembler";
+import StyleComponentDTOAssembler from "./StyleComponentDTOAssembler";
 
 export default class RectangleComponentDTOAssembler {
   static toDto(component: RectangleComponent): RectangleComponentDTO {
     const rectangleComponentDTO: RectangleComponentDTO = {
-      ...ComponentDTOAssembler.toDto(component),
+      ...StyleComponentDTOAssembler.toDto(component),
     }
     return rectangleComponentDTO
   }

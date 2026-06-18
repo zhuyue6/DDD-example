@@ -28,15 +28,18 @@ export default class TemplateDesignService {
    * 添加矩形组件
    * @param componentCommand 组件命令
    */
-  addRectangleComponent(componentCommand: AddRectangleComponentCommand): void {
+  addRectangleComponent(addRectangleComponentCommand: AddRectangleComponentCommand): void {
     const template = this.templateRepository.getCurrent()
     if (!template) {
       return console.error("Template not found");
     }
 
-    const { pageId, ...props } = componentCommand;
+    const { pageId, ...props } = addRectangleComponentCommand;
+    // 创建矩形组件
     const component = this.componentFactoryService.createRectangleComponent(props);
+    // 添加到模板
     template.addComponent(component, pageId);
+    // 添加到画布
     this.drawingService.addComponent(component);
   }
 }

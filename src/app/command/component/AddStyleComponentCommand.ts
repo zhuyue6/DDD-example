@@ -1,8 +1,6 @@
-import  AddComponentCommand, { AddComponentCommandBaseProps } from "./AddComponentCommand";
-import { type CreateStyleComponentProps } from "../../../domain/service";
-
-interface AddStyleComponentCommandProps extends AddComponentCommandBaseProps, CreateStyleComponentProps  {
-  
+import  AddComponentCommand, { AddComponentCommandProps } from "./AddComponentCommand";
+export interface AddStyleComponentCommandProps extends AddComponentCommandProps  {
+  readonly color: string;
 }
 
 export default class AddStyleComponentCommand extends AddComponentCommand implements AddStyleComponentCommandProps {

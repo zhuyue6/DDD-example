@@ -1,8 +1,6 @@
-import { AddComponentCommandBaseProps } from "./AddComponentCommand";
-import AddStyleComponentCommand from "./AddStyleComponentCommand";
-import { type CreateRectangleComponentProps } from "../../../domain/service";
+import AddStyleComponentCommand, { AddStyleComponentCommandProps } from "./AddStyleComponentCommand";
 
-interface AddRectangleComponentCommandProps extends AddComponentCommandBaseProps, CreateRectangleComponentProps  {
+interface AddRectangleComponentCommandProps extends AddStyleComponentCommandProps  {
   
 }
 
